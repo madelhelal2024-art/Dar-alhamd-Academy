@@ -5,6 +5,7 @@ import Vitals from "../ui/Vitals";
 import { cookies, headers } from "next/headers";
 export const metadata = {
   title: "Dar Alhamd Academy · Learning portal",
+  description: "Sign in to Dar Alhamd Academy: your courses, live classes, books and progress in one place, in Arabic and English, on any device.",
   robots: { index: false, follow: false },
   icons: { icon: "/brand/logo.png" },
 };
@@ -19,6 +20,9 @@ export default async function Layout({ children }: { children: React.ReactNode }
     // The theme script sets data-theme before React loads, hence the warning off.
     <html lang={ar ? "ar" : "en"} suppressHydrationWarning>
       <head>
+        {(ar ? ["arabic", "latin"] : ["latin"]).map((f) => (
+          <link key={f} rel="preload" as="font" type="font/woff2" href={"/fonts/cairo-" + f + "-wght-normal.woff2"} crossOrigin="anonymous" />
+        ))}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_BOOT + ";" + OPENING_BOOT }} />
       </head>
       <body>

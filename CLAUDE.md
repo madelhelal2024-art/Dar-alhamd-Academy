@@ -2,6 +2,9 @@
 
 - Keep every dashboard (admin, teacher, student, parent) free of WCAG 2.2 AA violations: contrast 4.5:1, a label on every control, one h1, no skipped heading level, targets of 24px or more, no layout shift.
 - Strict Content-Security-Policy with a nonce per request (`proxy.ts`, `lib/csp.ts`): no inline scripts or handlers.
+- Public pages: a unique title (up to 60 characters) and description (120 to 160), one self-referencing canonical, two-way hreflang with x-default, a 1200x630 sharing image, and one JSON-LD graph that describes only what the page shows.
+- Speed: LCP up to 2.5 s, INP up to 200 ms, CLS up to 0.1, first load under 1 MB. The main picture loads first and is never lazy; every picture has a width and height; fonts are self-hosted, two preloaded at most.
+- Work in small steps: plan, build, review, commit. Commit messages follow Conventional Commits.
 - Check every input on the server; keep the limits on sign-in and forms.
 - Never commit secrets. Never deploy to production without the owner's explicit approval.
 - The platform ships empty: no courses, exams, prices, contact details or sample people in the code.

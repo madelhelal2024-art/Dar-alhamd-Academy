@@ -130,6 +130,10 @@ export function seoHead(p: SeoInput, html: string) {
     // Ownership checks for Google Search Console and Bing Webmaster Tools,
     // set as environment variables (the code from each tool's "HTML tag").
     ...verification(p.site),
+    // The page's own fonts, at most two.
+    ...(p.lang === "ar" ? ["arabic", "latin"] : ["latin"]).map(
+      (f) => '<link rel="preload" as="font" type="font/woff2" href="/fonts/cairo-' + f + '-wght-normal.woff2" crossorigin>',
+    ),
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
     '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
