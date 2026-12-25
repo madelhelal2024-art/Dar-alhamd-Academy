@@ -1,4 +1,5 @@
 "use client";
+import Count from "./Count";
 import { Fragment, useContext, useEffect, useRef, useState } from "react";
 import {
   LayoutDashboard,
@@ -2162,7 +2163,7 @@ export default function Portal({
           </i>
           <span>
             <small>{tx(label)}</small>
-            <strong suppressHydrationWarning>{v}</strong>
+            <strong suppressHydrationWarning><Count value={v} /></strong>
           </span>
           <ArrowUpRight />
         </button>

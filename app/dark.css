@@ -291,12 +291,12 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .cat-card .learn-state{background:#1e2724}
 :where(html[data-theme="dark"]) .study-unit{border:1px solid #50442b !important;background:#1e2724}
 :where(html[data-theme="dark"]) .study-unit-head{background:#11241d !important;color:#d7dae0 !important}
-:where(html[data-theme="dark"]) .study-unit-head small{color:#a8b0b8 !important}
+:where(html[data-theme="dark"]) .study-unit-head small{color:#b7bec6 !important}
 :where(html[data-theme="dark"]) .study-unit-head svg{color:#c3d0cb}
 :where(html[data-theme="dark"]) .study-unit li + li .study-lesson{border-top:1px solid #4d412a}
 :where(html[data-theme="dark"]) .study-lesson{color:#d0d4da}
 :where(html[data-theme="dark"]) .study-lesson .ic{background:#162d24 !important;color:#d5deda !important}
-:where(html[data-theme="dark"]) .study-lesson .meta{color:#a8b0b8}
+:where(html[data-theme="dark"]) .study-lesson .meta{color:#b7bec6}
 :where(html[data-theme="dark"]) .study-lesson.fin{color:#d0d4da !important}
 :where(html[data-theme="dark"]) .study-lesson.fin .ic{background:#152b1f !important;color:#65e2b0 !important}
 :where(html[data-theme="dark"]) .study-lesson.fin .st{color:#65e2b0}
@@ -662,6 +662,13 @@ html[data-theme="dark"]{color-scheme:dark}
 :where(html[data-theme="dark"]) .folder-bar .folder-link{color:#d0dad6}
 :where(html[data-theme="dark"]) .folder-bar .folder-link:hover{background:#183329}
 :where(html[data-theme="dark"]) .figures-wait .figures button{background:linear-gradient(90deg, #15261f 25%, #182e26 50%, #15261f 75%)}
+:where(html[data-theme="dark"]) .score-ring .part{stroke:#c3d0cb}
+:where(html[data-theme="dark"]) .score-ring.fail .part{stroke:#e07771}
+:where(html[data-theme="dark"]) .word-face.back{background:#41361f;color:#d5deda}
+:where(html[data-theme="dark"]) .words-bad{color:#e07771}
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */
 /* The logo keeps its colours: in the dark it sits on an ivory plate. */
 html[data-theme="dark"] img[src="/brand/logo.png"] { background: #f8f4ec; border-radius: 10px; padding: 4px 8px; }
+html[data-theme="dark"] .score-ring .rail { stroke: #33443c; }
+html[data-theme="dark"] .score-ring .part { stroke: #58ae8d; }
+html[data-theme="dark"] .score-ring.fail .part { stroke: #f28b82; }

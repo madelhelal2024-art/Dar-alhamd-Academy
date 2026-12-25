@@ -19,6 +19,7 @@ import {
 export type { Question } from "./assessment.ts";
 import { cleanItems, type BankItem } from "./bank.ts";
 import { embedUrl } from "./embed.ts";
+import { MAX_MEANING, MAX_WORD, MAX_WORDS, type Word } from "./words.ts";
 import { fulfil, cleanBookStore, cleanCoupon } from "./store.ts";
 export type Row = {
   id: string;
@@ -179,6 +180,8 @@ export type Row = {
   opens?: string;
   days?: number;
   attachments?: string[];
+  // Lesson words with their meanings, shown to learners as flip cards.
+  words?: Word[];
   // Quiz delivery: option shuffling, score and answer display, navigation,
   // attempts. Attempts (submissions) keep raw answers, a mark per question
   // and points. Proctoring rows hold the rules enabled for a quiz.
@@ -1174,6 +1177,7 @@ export function view(s: State, u: User) {
             file: "",
             frames: [],
             attachments: [],
+            words: [],
             locked: true,
             opens,
           };
@@ -1753,6 +1757,15 @@ export function operate(s: State, u: User, p: any) {
             existing?.attachments?.find((x) => x === f),
           ),
         );
+        check(
+          l.words == null || (Array.isArray(l.words) && l.words.length <= MAX_WORDS),
+          "Add up to 60 words to a lesson",
+          400,
+        );
+        const words: Word[] = (l.words || []).map((w: any) => ({
+          word: str(w?.word, MAX_WORD, true),
+          meaning: str(w?.meaning, MAX_MEANING, true),
+        }));
         const visibility = choice(l.status, ["Published", "Draft"]);
         const file = l.file ? attach(l.file, existing?.file) : "";
         const start = l.start ? date(l.start) : undefined;
@@ -1760,7 +1773,7 @@ export function operate(s: State, u: User, p: any) {
           status === "Draft" ||
             visibility === "Draft" ||
             (["Text", "Article"].includes(mode)
-              ? !!body || !!content?.html
+              ? !!body || !!content?.html || !!words.length
               : mode === "Live"
                 ? !!url && !!start
                 : ["Quiz", "Assignment"].includes(mode)
@@ -1785,6 +1798,7 @@ export function operate(s: State, u: User, p: any) {
             opens: release === "date" && l.opens ? date(l.opens) : undefined,
             days: release === "days" ? num(l.days ?? 0, 3650) : undefined,
             attachments,
+            words,
             url,
             unitIndex,
             position: lessons.length,

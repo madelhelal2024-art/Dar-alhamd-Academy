@@ -8,6 +8,7 @@ import type { Row } from "../lib/domain";
 import { activeLocale, tx } from "./i18n";
 import { courseProgress } from "./Learn";
 import { pdf } from "./Reports";
+import ScoreRing from "./ScoreRing";
 import ReadingResults from "./ReadingResults";
 
 type Person = { id: string; name: string; role: string };
@@ -136,6 +137,12 @@ export default function ChildReport({ child, rows, users, go, open }: { child: s
           <h3>
             <Star /> {tx("Grades and exams")}
           </h3>
+          {average != null && (
+            <figure className="cr-average">
+              <ScoreRing score={average} />
+              <figcaption>{tx("Average mark")}</figcaption>
+            </figure>
+          )}
           {grades.slice(0, 6).map((g, i) => (
             <div key={i} className="cr-line">
               <span dir="auto">

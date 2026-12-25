@@ -123,6 +123,7 @@ export const extras: Record<string, string> = {
   cards: "Feature cards",
   "home-4": "Learning options",
   "home-5": "Steps",
+  "home-6": "Word cards",
   "pricing-3": "Price calculator",
   "pricing-5": "Plan comparison",
   "arabic-1": "Skills grid",

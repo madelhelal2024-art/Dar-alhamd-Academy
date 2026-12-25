@@ -4982,7 +4982,7 @@ table.attempts td {
 .study-unit-head .u-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #16302a; color: #fff; font-weight: 700; font-size: 13px; }
 .study-unit.all-done .u-num { background: #1f7a3d; }
 .study-unit-head .u-title { flex: 1; min-width: 0; font-weight: 700; line-height: 1.35; }
-.study-unit-head small { color: #7b8794 !important; font-weight: 500 !important; font-size: 12px; white-space: nowrap; }
+.study-unit-head small { color: #5b6673 !important; font-weight: 500 !important; font-size: 12px; white-space: nowrap; }
 .study-unit-head svg { color: #346b56; transform: none !important; }
 .study-unit:not(.open) .study-unit-head svg { transform: rotate(-90deg) !important; }
 [dir="rtl"] .study-unit:not(.open) .study-unit-head svg { transform: rotate(90deg) !important; }
@@ -4990,7 +4990,7 @@ table.attempts td {
 .study-unit li + li .study-lesson { border-top: 1px solid #f0eade; }
 .study-lesson { gap: 10px !important; padding: 10px 8px !important; border-radius: 10px; border-inline-start: 0 !important; font-weight: 500 !important; color: #2b3542; }
 .study-lesson .ic { width: 32px !important; height: 32px !important; border-radius: 50% !important; background: #f3ede1 !important; color: #1c3c30 !important; }
-.study-lesson .meta { color: #7b8794; font-size: 11.5px; white-space: nowrap; }
+.study-lesson .meta { color: #5b6673; font-size: 11.5px; white-space: nowrap; }
 .study-lesson .st { flex: none; display: grid; color: #b6bec8; }
 .study-lesson .st svg { width: 18px; height: 18px; }
 .study-lesson.fin { color: #2b3542 !important; }
@@ -6035,3 +6035,49 @@ h3.h4 { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform
 .content:focus { outline: none; }
 /* The sign-in pages' soft glow stays inside the screen on phones. */
 .login section { overflow: hidden; }
+/* The next question comes in from the reading direction's far side, the
+   previous one from the near side. */
+.question.come-next { --from: 28px; animation: question-in .32s ease-out; }
+.question.come-back { --from: -28px; animation: question-in .32s ease-out; }
+[dir="rtl"] .question.come-next { --from: -28px; }
+[dir="rtl"] .question.come-back { --from: 28px; }
+.exam-card, .stack:has(> .question.come-next), .stack:has(> .question.come-back) { overflow-x: clip; }
+@keyframes question-in { from { opacity: 0; transform: translateX(var(--from)); } }
+/* Exam result ring */
+.score-ring { position: relative; width: 148px; height: 148px; display: grid; place-items: center; }
+.score-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 9; }
+.score-ring .rail { stroke: #e8e1d2; }
+.score-ring .part { stroke: #346b56; stroke-linecap: round; animation: ring-fill .9s cubic-bezier(.3,.7,.3,1) both; }
+.score-ring.fail .part { stroke: #b3261e; }
+.score-ring .exam-score { position: relative; font-size: 34px; }
+canvas.confetti { position: fixed; inset: 0; z-index: 60; width: 100% !important; height: 100% !important; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none !important; pointer-events: none; }
+@keyframes ring-fill { from { stroke-dasharray: 0 100; } }
+/* Lesson words as flip cards */
+.word-cards { display: grid; gap: 14px; margin-top: 18px; max-width: 420px; }
+.word-card { display: block; width: 100%; height: 190px; padding: 0; border: 0; border-radius: 18px; background: none; perspective: 1000px; cursor: pointer; }
+.word-card:focus-visible { outline: 3px solid #d4a047; outline-offset: 4px; }
+.word-turn { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,.8,.3,1); }
+.word-card.turned .word-turn { transform: rotateY(180deg); }
+.word-face { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; padding: 16px; overflow: auto; border-radius: 18px; background: #23493a; color: #f8f4ec; text-align: center; white-space: normal; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.word-face b { font-size: 34px; line-height: 1.6; overflow-wrap: anywhere; }
+.word-face small { color: #f8f4ec; font-size: 14px; }
+.word-face.back { transform: rotateY(180deg); background: #f1dcae; color: #1c3c30; }
+.word-face.back b { font-size: 24px; }
+.words-bad { color: #b3261e; }
+@media (prefers-reduced-motion: reduce) {
+  .question.come-next, .question.come-back, .score-ring .part { animation: none; }
+  .word-turn { transition: none; }
+}
+/* Every dashboard: number tiles rise in one after another, progress bars
+   fill from the reading side. */
+.metrics button, .kpi, .cr-tile { animation: tile-in .4s cubic-bezier(.2,.8,.2,1) backwards; }
+:is(.metrics, .kpi-row, .cr-tiles) > :nth-child(2) { animation-delay: .05s; }
+:is(.metrics, .kpi-row, .cr-tiles) > :nth-child(3) { animation-delay: .1s; }
+:is(.metrics, .kpi-row, .cr-tiles) > :nth-child(n+4) { animation-delay: .15s; }
+.cr-bar span, .study .bar span, .learn .bar span { transform-origin: left; animation: bar-fill .8s cubic-bezier(.3,.7,.3,1) backwards; }
+[dir="rtl"] :is(.cr-bar, .study .bar, .learn .bar) span { transform-origin: right; }
+@keyframes tile-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes bar-fill { from { transform: scaleX(0); } }
+.cr-average { margin: 4px auto; display: grid; justify-items: center; gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .metrics button, .kpi, .cr-tile, .cr-bar span, .study .bar span, .learn .bar span { animation: none; } }

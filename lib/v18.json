@@ -78,7 +78,8 @@
       "cls": "page",
       "layers": [
         "home-0",
-        "home-5"
+        "home-5",
+        "home-6"
       ]
     },
     "pricing": {
@@ -896,6 +897,37 @@
       "images": [],
       "alts": [],
       "label": "Pricing FAQ"
+    },
+    "home-6": {
+      "html": "<div class=\"ref-section ala-words\"><div class=\"wrap\"><div class=\"heading\"><h2>__T0__</h2><p>__T1__</p></div><div class=\"flip-grid\"><button type=\"button\" class=\"flip\" aria-pressed=\"false\"><span class=\"flip-turn\"><span class=\"flip-face\" lang=\"ar\" dir=\"auto\">__T2__</span><span class=\"flip-face back\" lang=\"en\" dir=\"auto\" aria-hidden=\"true\">__T3__</span></span></button><button type=\"button\" class=\"flip\" aria-pressed=\"false\"><span class=\"flip-turn\"><span class=\"flip-face\" lang=\"ar\" dir=\"auto\">__T4__</span><span class=\"flip-face back\" lang=\"en\" dir=\"auto\" aria-hidden=\"true\">__T5__</span></span></button><button type=\"button\" class=\"flip\" aria-pressed=\"false\"><span class=\"flip-turn\"><span class=\"flip-face\" lang=\"ar\" dir=\"auto\">__T6__</span><span class=\"flip-face back\" lang=\"en\" dir=\"auto\" aria-hidden=\"true\">__T7__</span></span></button><button type=\"button\" class=\"flip\" aria-pressed=\"false\"><span class=\"flip-turn\"><span class=\"flip-face\" lang=\"ar\" dir=\"auto\">__T8__</span><span class=\"flip-face back\" lang=\"en\" dir=\"auto\" aria-hidden=\"true\">__T9__</span></span></button></div></div></div>",
+      "texts": [
+        "Try your first Arabic words",
+        "Press a card to see its meaning.",
+        "كِتاب",
+        "Book",
+        "قَلَم",
+        "Pen",
+        "بَيْت",
+        "House",
+        "باب",
+        "Door"
+      ],
+      "ar": [
+        "جرّب أولى كلماتك بالعربية",
+        "اضغط على البطاقة لترى معناها.",
+        "كِتاب",
+        "Book",
+        "قَلَم",
+        "Pen",
+        "بَيْت",
+        "House",
+        "باب",
+        "Door"
+      ],
+      "links": [],
+      "images": [],
+      "alts": [],
+      "label": "Word cards"
     }
   }
 }

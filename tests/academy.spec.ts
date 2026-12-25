@@ -1132,6 +1132,9 @@ test("Admin course wizard: units and lessons in pop-ups, quiz from the bank, pub
   await drawer.getByLabel("Lesson title").fill("Greetings");
   await drawer.getByRole("tab", { name: "Content" }).click();
   await drawer.locator(".rich-area").nth(1).fill("مَرْحَبًا");
+  // Lesson words: a line without a meaning is pointed out and left out.
+  await drawer.getByLabel("Lesson words").fill("كتاب = Book\nقلم");
+  await expect(drawer.locator(".words-bad")).toContainText("2");
   await drawer.getByRole("button", { name: "Save lesson" }).click();
   await expect(drawer).toHaveCount(0);
   await expect(form.locator(".lesson-list li")).toHaveCount(1);
@@ -1147,6 +1150,7 @@ test("Admin course wizard: units and lessons in pop-ups, quiz from the bank, pub
   await form.locator(".lesson-open").first().click();
   await drawer.getByRole("tab", { name: "Content" }).click();
   await expect(drawer.locator(".rich-area").nth(1)).toContainText("مَرْحَبًا");
+  await expect(drawer.getByLabel("Lesson words")).toHaveValue("كتاب = Book");
   await drawer.getByRole("button", { name: "Cancel" }).click();
   // Publishing waits for the readiness checklist.
   await step("Review and publish");
@@ -1183,9 +1187,11 @@ test("Admin course wizard: units and lessons in pop-ups, quiz from the bank, pub
   await drawer.getByLabel("Lesson duration").fill("1:30");
   await drawer.getByRole("tab", { name: "Content" }).click();
   await drawer.locator(".rich-area").nth(1).fill("Introductions text");
+  await drawer.getByLabel("Lesson words").fill("اسم = Name");
   await drawer.getByRole("button", { name: "Save and add another" }).first().click();
   await drawer.getByLabel("Lesson title").fill("Farewells");
   await drawer.getByRole("tab", { name: "Content" }).click();
+  await expect(drawer.getByLabel("Lesson words")).toHaveValue("");
   await drawer.locator(".rich-area").nth(1).fill("Farewells text");
   await drawer.getByRole("button", { name: "Save lesson" }).click();
   await expect(form.locator(".lesson-list li")).toHaveCount(3);
@@ -3638,7 +3644,16 @@ test("Study page: contents on the start side, worksheet in place, exam in the le
       {
         title: "Layout unit",
         lessons: [
-          { title: "Reading lesson", mode: "Text", status: "Published", body: "Read this" },
+          {
+            title: "Reading lesson",
+            mode: "Text",
+            status: "Published",
+            body: "Read this",
+            words: [
+              { word: "كتاب", meaning: "Book" },
+              { word: "قلم", meaning: "Pen" },
+            ],
+          },
           { title: "Worksheet lesson", mode: "File", status: "Published", file: sheet },
           { title: "Exam lesson", mode: "Quiz", status: "Published", body: "The exam" },
         ],
@@ -3686,6 +3701,18 @@ test("Study page: contents on the start side, worksheet in place, exam in the le
     .getByRole("button", { name: "Start the course" })
     .click();
   await expect(learner.locator(".study-head h1")).toHaveText("Reading lesson");
+  // The lesson's words: a press or a key turns the card, the next one starts
+  // on its word.
+  const word = learner.locator(".word-card");
+  await expect(word).toHaveAccessibleName(/كتاب/);
+  await word.click();
+  await expect(word).toHaveAccessibleName("Book");
+  await word.press("Enter");
+  await expect(word).toHaveAccessibleName(/كتاب/);
+  await word.click();
+  await learner.getByRole("button", { name: "Next word" }).click();
+  await expect(word).toHaveAccessibleName(/قلم/);
+  await expect(learner.getByRole("button", { name: "Next word" })).toBeDisabled();
   // Contents on the start side (left in English), the lesson beside it.
   const panel = await learner.locator(".study-panel").boundingBox();
   const main = await learner.locator(".study-main").boundingBox();
@@ -3725,6 +3752,9 @@ test("Study page: contents on the start side, worksheet in place, exam in the le
   await exam.getByRole("button", { name: "Hand in the exam" }).click();
   await expect(learner.locator(".exam-score")).toHaveText("100%");
   await expect(learner.locator(".exam-verdict")).toHaveText("Passed");
+  // A full mark brings confetti, on a see-through layer that never blocks the page.
+  await expect(learner.locator("canvas.confetti")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(learner.locator("canvas.confetti")).toHaveCSS("pointer-events", "none");
   await learner.screenshot({ path: "test-results/exam-result.png" });
   await learner.getByRole("button", { name: "Back to the lesson" }).click();
   await expect(task.locator(".task-result")).toContainText("100%");
@@ -5263,4 +5293,40 @@ test("Library search from an address", async ({ page }) => {
   await page.goto("/library?q=zzz-no-such-book");
   await expect(page.locator("#store-search")).toHaveValue("zzz-no-such-book");
   await expect(page.locator(".book-card:visible")).toHaveCount(0);
+});
+
+test("Word cards on the website: the home section and a free lesson turn by press and by key", async ({ page, browser }) => {
+  await sign(page, "admin");
+  await act(page, {
+    action: "buildCourse",
+    title: "Word cards course",
+    program: "Arabic Language",
+    mode: "Self-paced",
+    status: "Published",
+    units: [
+      {
+        title: "Unit",
+        lessons: [
+          { title: "Free words", mode: "Text", status: "Published", body: "x", preview: true, words: [{ word: "كتاب", meaning: "Book" }] },
+          { title: "Closed words", mode: "Text", status: "Published", body: "x", words: [{ word: "سر", meaning: "Members only" }] },
+        ],
+      },
+    ],
+  });
+  const data = await (await page.request.get("/api/academy")).json();
+  const course = data.rows.find((r: any) => r.kind === "course" && r.title === "Word cards course").id;
+  const visitor = await (await browser.newContext({ baseURL: base })).newPage();
+  await visitor.goto("/courses/" + course);
+  // Words of a lesson that is not free never reach a visitor.
+  expect(await visitor.content()).not.toContain("Members only");
+  await visitor.locator(".l-row.free summary").click();
+  const card = visitor.locator(".flip");
+  await expect(card).toHaveAccessibleName("كتاب");
+  await card.click();
+  await expect(card).toHaveAccessibleName("Book");
+  await card.press("Enter");
+  await expect(card).toHaveAccessibleName("كتاب");
+  // The section is part of the home page the administration starts from.
+  expect(initialPage("home").blocks.map((b) => b.type)).toContain("home-6");
+  await visitor.context().close();
 });

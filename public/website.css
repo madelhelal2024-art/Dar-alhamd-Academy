@@ -1804,3 +1804,15 @@ footer h2 { color: #d9bd8d; font-size: 1rem; letter-spacing: normal; }
 .section summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
 .section details > p { padding: 0 18px 16px; margin: 0; }
 .ala-hero > .wrap:not(.ala-hero-grid) { padding-block: 36px; }
+/* Word flip cards */
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 16px; margin-top: 20px; }
+.flip { display: block; width: 100%; height: 150px; padding: 0; border: 0; background: none; font: inherit; perspective: 900px; cursor: pointer; }
+.flip:focus-visible { outline: 3px solid #d4a047; outline-offset: 4px; border-radius: 18px; }
+.flip-turn { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+.flip[aria-pressed="true"] .flip-turn { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; display: grid; place-content: center; padding: 14px; overflow: auto; border-radius: 18px; background: #23493a; color: #f8f4ec; font-size: 32px; font-weight: 800; line-height: 1.6; text-align: center; overflow-wrap: anywhere; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-face.back { transform: rotateY(180deg); background: #f1dcae; color: #1c3c30; font-size: 24px; }
+@media (prefers-reduced-motion: reduce) { .flip-turn { transition: none; } }
+.ala-words { padding-bottom: 56px; }
+/* Course page: small grey-green text dark enough to read (4.5:1). */
+html:not([data-theme="dark"]) .cx { --steel: #496e60; }

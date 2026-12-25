@@ -29,8 +29,10 @@ import {
 import { tx } from "./i18n";
 import Needs from "./Needs";
 import RichText from "./RichText";
+import WordsField from "./WordsField";
 import { embedUrl, linkFromEmbed } from "../lib/embed";
 import type { Row } from "../lib/domain";
+import type { Word } from "../lib/words";
 import type { BankItem } from "../lib/bank";
 import { quizPayload } from "./bankTools";
 
@@ -57,6 +59,7 @@ export type Lesson = {
   opens?: string;
   days?: number;
   attachments?: string[];
+  words?: Word[];
   locked?: boolean;
 };
 export type Unit = {
@@ -198,7 +201,7 @@ function hasSource(l: Lesson, linked: number) {
   switch (l.mode) {
     case "Text":
     case "Article":
-      return !!(l.rich || l.body || "").trim();
+      return !!(l.rich || l.body || "").trim() || !!l.words?.length;
     case "Live":
       return !!l.url && !!l.start;
     case "Quiz":
@@ -973,6 +976,7 @@ export function LessonDrawer(props: DrawerProps) {
             placeholder={tx("Write the explanation, examples and exercises…")}
             onChange={(rich, text) => edit({ rich, body: text })}
           />
+          <WordsField value={l.words} onChange={(words) => edit({ words })} />
         </div>
       )}
       {tab === "Attachments" && (

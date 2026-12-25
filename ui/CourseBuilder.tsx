@@ -76,6 +76,7 @@ import {
   type Unit,
 } from "./LessonStudio";
 import { embedUrl } from "../lib/embed";
+import WordCards from "./WordCards";
 
 export function organize(c: Row | null, rows: Row[]) {
   const list: Unit[] = (c?.units || []).map((title, i) => ({
@@ -115,6 +116,7 @@ export function organize(c: Row | null, rows: Row[]) {
       opens: l.opens,
       days: l.days,
       attachments: l.attachments || [],
+      words: l.words || [],
       locked: l.locked,
     });
   }
@@ -227,6 +229,7 @@ export function LessonBody({ l, locked }: { l: Lesson; locked?: boolean }) {
         !["PDF", "Presentation", "File", "HTML", "Audio"].includes(l.mode || "") && (
           <FileView file={l.file} title={l.title} download={!locked} print />
         )}
+      {!!l.words?.length && <WordCards key={l.id} words={l.words} />}
       {!!l.attachments?.length && <Attachments files={l.attachments} download={!locked} />}
     </div>
   );

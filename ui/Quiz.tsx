@@ -731,7 +731,13 @@ export function QuizResponse({
     () => order(questions.length, shuffle, seed),
     [questions.length, shuffle, seed],
   );
-  const [at, go] = useState(0);
+  const [at, setAt] = useState(0);
+  // The question comes in from the side it lies on: "" on the first view.
+  const [way, setWay] = useState("");
+  const go = (n: number) => {
+    setWay(n > at ? " come-next" : " come-back");
+    setAt(n);
+  };
   // Full screen: the exam alone on the screen, larger, while it is taken.
   const [full, setFull] = useState(false);
   useEffect(() => {
@@ -791,7 +797,7 @@ export function QuizResponse({
           seed + i,
         );
         return (
-          <fieldset key={i} className={"question" + (exam ? " exam-q" : "")} hidden={paged && place !== at}>
+          <fieldset key={i} className={"question" + (exam ? " exam-q" : "") + way} hidden={paged && place !== at}>
             {exam && (
               <div className="exam-q-head">
                 <b>

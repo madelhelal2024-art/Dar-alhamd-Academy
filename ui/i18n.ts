@@ -3271,6 +3271,13 @@ const ar: Record<string, string> = {
   "Some questions are not answered. Hand in the exam anyway?": "بعض الأسئلة بلا إجابة. هل تريد تسليم الاختبار؟",
   "Leave the exam? Your answers on this page are not saved.": "هل تريد مغادرة الاختبار؟ لن تُحفظ إجاباتك.",
   "Hand in the exam": "تسليم الاختبار",
+  "Lesson words": "كلمات الدرس",
+  "Press to see the meaning": "اضغط لترى المعنى",
+  "Previous word": "الكلمة السابقة",
+  "Next word": "الكلمة التالية",
+  "One word per line, then = and its meaning. Learners get them as flip cards.":
+    "كلمة في كل سطر، ثم علامة = ثم معناها. تظهر للطالب بطاقات يقلبها.",
+  "These lines will not be saved:": "هذه السطور لن تُحفظ:",
   "Try again": "حاول مرة أخرى",
   "Not passed": "لم تنجح",
   "Your answers were sent. Written answers are reviewed by your teacher.": "أُرسلت إجاباتك، وسيراجع المعلم الإجابات المكتوبة.",

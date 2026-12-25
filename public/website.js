@@ -373,3 +373,12 @@ document.querySelectorAll(".lx-slider").forEach((s) => {
     }
   });
 })();
+// Word flip cards: a press, Enter or Space turns the card; only the side
+// facing the visitor is read out.
+document.addEventListener("click", (e) => {
+  const card = e.target.closest?.("button.flip");
+  if (!card) return;
+  const back = card.getAttribute("aria-pressed") !== "true";
+  card.setAttribute("aria-pressed", String(back));
+  card.querySelectorAll(".flip-face").forEach((f) => f.setAttribute("aria-hidden", String(f.classList.contains("back") !== back)));
+});

@@ -4,6 +4,7 @@
 import { esc, autoDir } from "./site";
 import { priceOf } from "./store";
 import { embedUrl } from "./embed";
+import type { Word } from "./words.ts";
 import {
   bundleOpen,
   enrolled,
@@ -477,6 +478,22 @@ function reviewsBlock(s: State, c: Row, ar: boolean) {
   );
 }
 // The course's published questions and answers.
+// Words as flip cards; public/website.js turns them.
+const flipCards = (words: Word[]) =>
+  words.length
+    ? '<div class="flip-grid">' +
+      words
+        .map(
+          (w) =>
+            '<button type="button" class="flip" aria-pressed="false"><span class="flip-turn"><span class="flip-face" dir="auto">' +
+            esc(w.word) +
+            '</span><span class="flip-face back" dir="auto" aria-hidden="true">' +
+            esc(w.meaning) +
+            "</span></span></button>",
+        )
+        .join("") +
+      "</div>"
+    : "";
 function faqBlock(s: State, c: Row, ar: boolean) {
   const list = s.rows
     .filter(
@@ -599,6 +616,7 @@ export function coursePage(s: State, lang: Lang, id: string, user?: User) {
                     '"></video></div>'
                   : "") +
               autoDir(l.rich || (l.body ? '<p class="pre">' + esc(l.body) + "</p>" : "")) +
+              flipCards(l.words || []) +
               "</div></details></li>"
             );
           })

@@ -1,3 +1,6 @@
 /* Hand-written dark-theme rules for the platform (appended to app/dark.css). */
 /* The logo keeps its colours: in the dark it sits on an ivory plate. */
 html[data-theme="dark"] img[src="/brand/logo.png"] { background: #f8f4ec; border-radius: 10px; padding: 4px 8px; }
+html[data-theme="dark"] .score-ring .rail { stroke: #33443c; }
+html[data-theme="dark"] .score-ring .part { stroke: #58ae8d; }
+html[data-theme="dark"] .score-ring.fail .part { stroke: #f28b82; }

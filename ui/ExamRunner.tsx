@@ -18,6 +18,7 @@ import {
 import type { Row } from "../lib/domain";
 import { tx } from "./i18n";
 import { QuizResponse, readAnswers } from "./Quiz";
+import ScoreRing from "./ScoreRing";
 
 type Send = (p?: any) => Promise<boolean>;
 
@@ -98,7 +99,7 @@ export function ExamRunner({
         </span>
         <h2 dir="auto">{q.title}</h2>
         {last.score != null ? (
-          <p className="exam-score">{last.score}%</p>
+          <ScoreRing score={last.score} failed={passed === false} party />
         ) : (
           <p className="muted">{tx("Your answers were sent. Written answers are reviewed by your teacher.")}</p>
         )}

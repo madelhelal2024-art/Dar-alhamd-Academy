@@ -945,7 +945,7 @@ export function CoursePlayer({
         </nav>
       )}
       {drawer && <div className="study-backdrop" onClick={() => setDrawer(false)} />}
-      <main className="study-main">
+      <div className="study-main">
         <div className="study-top">
           <button type="button" className="button" onClick={back}>
             {document.dir === "rtl" ? <ChevronRight /> : <ChevronLeft />} {tx(preview ? "Back" : "My courses")}
@@ -1051,7 +1051,7 @@ export function CoursePlayer({
             <p>{tx("This course has no lessons yet.")}</p>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }
