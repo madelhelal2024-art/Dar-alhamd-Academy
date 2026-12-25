@@ -1,42 +1,52 @@
 # Dar Alhamd LMS
 
-Empty learning-platform shell for Dar Alhamd Academy: sign-in page and the three role dashboards
-(Student, Instructor, Admin), each section showing an empty state. **No content, data,
-authentication or payments are connected.** Do not use with real learners until the security and
-privacy gates are met.
+The learning platform of Dar Alhamd Academy (أكاديمية دار الحمد), in Arabic and English, with four
+dashboards: administration, teacher, student and parent.
+
+It ships **empty**: no courses, exams, question banks, books, prices, accounts or contact details.
+Everything is added from the administrator's dashboard. Setup guide in Arabic:
+[docs/setup-ar.md](docs/setup-ar.md).
 
 ## Stack
 
-Next.js 15 (App Router, static), TypeScript strict, Tailwind CSS v4. Brand tokens and the Cairo font
-follow the Dar Alhamd brand book. English-only UI.
+Next.js (App Router), TypeScript, Supabase (Auth, PostgreSQL, private Storage, one signed Edge
+Function), Vercel. Typeface: Cairo.
 
-## Routes
+## Programmes
 
-| Route                                                                            | Page                        |
-| -------------------------------------------------------------------------------- | --------------------------- |
-| `/`                                                                              | redirects to `/login/`      |
-| `/login/`                                                                        | sign-in (UI only, disabled) |
-| `/student/`, `/student/{courses,sessions,assignments,progress,notifications}/`   | Student                     |
-| `/instructor/`, `/instructor/{learners,lessons,sessions,reviews,notifications}/` | Instructor                  |
-| `/admin/`, `/admin/{users,courses,sessions,reports,audit}/`                      | Admin                       |
+Arabic Language, Islamic Studies, Qur'an & Tajweed. The list is `programs` in `lib/domain.ts`.
 
-Sections are defined in `src/config/navigation.ts`; all UI copy is in `src/config/strings.ts`.
+## Addresses
 
-## Run
+| Address | Page |
+| --- | --- |
+| `/` | the sign-in page, or the dashboard when signed in; a home page once one is published |
+| `/login`, `/forgot`, `/reset` | sign-in and passwords |
+| `/lms/{admin,teacher,student,parent}` | dashboards |
+| `/board` | the teacher's lesson board |
+| `/library`, `/library/courses`, `/placement`, `/book-class`, `/contact`, `/blog`, `/faq` | public pages (`/ar/…` in Arabic) |
+| `/pricing` | opens after the administration sets plan rates and publishes the page |
 
-```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run check    # typecheck + lint + format check
-npm run build
+## Checks
+
+Node.js 24.
+
+```sh
+npm ci
+npm run lint
+npm run check
+npm test
+ACADEMY_LOCAL=1 npm run build
+npm run e2e        # CHROMIUM_PATH: use an installed Chromium
 ```
+
+Where `verses.quran.com` (the mushaf's fonts) cannot be reached, four lesson-board tests fail.
+
+Local mode, with no database: set `ACADEMY_LOCAL=1`, `ACADEMY_SESSION_SECRET` (over 40 random
+characters) and `PREVIEW_ADMIN`, `PREVIEW_TEACHER`, `PREVIEW_STUDENT` passwords, leave
+`SUPABASE_URL` empty, then `npm run dev`. Accounts are `admin@academy.test` and so on.
 
 ## Privacy
 
-Every response is sent with `X-Robots-Tag: noindex, nofollow` and robots.txt disallows all
-crawlers. No credentials belong in this repository: use environment secrets.
-
-## Next steps
-
-Authentication and role-based authorization on the server (Supabase with row-level security), the
-data model (users, courses, groups, enrollments, sessions, assignments, submissions), then content.
+Pages are hidden from search engines until `ACADEMY_INDEX=1`. No credentials belong in this
+repository. The database only accepts requests signed with this academy's own key.
