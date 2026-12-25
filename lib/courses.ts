@@ -80,7 +80,8 @@ const languages: Record<string, string> = {
 const programs: Record<string, string> = {
   "Arabic Language": "اللغة العربية",
   "Islamic Studies": "الدراسات الإسلامية",
-  "Qur’an & Tajweed": "القرآن والتجويد",
+  "Qur’an Reading": "قراءة القرآن",
+  Tajweed: "التجويد",
 };
 const delivery: Record<string, [string, string]> = {
   Live: [

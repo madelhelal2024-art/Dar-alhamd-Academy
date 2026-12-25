@@ -73,7 +73,7 @@ export default function Feed({ rows, users, me, busy, send }: Props) {
     }
   };
   const roleLabel = (r?: string) => (r === "admin" ? tx("Administration") : r === "teacher" ? tx("Teacher") : tx("Learner"));
-  const icons: Record<string, any> = { "Arabic Language": BookOpen, "Qur’an & Tajweed": Moon, "Islamic Studies": Landmark, General: Layers };
+  const icons: Record<string, any> = { "Arabic Language": BookOpen, "Qur’an Reading": Moon, Tajweed: Moon, "Islamic Studies": Landmark, General: Layers };
   // First, the communities to choose from.
   if (!space)
     return (

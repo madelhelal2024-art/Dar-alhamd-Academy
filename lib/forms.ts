@@ -18,7 +18,8 @@ export const formMessages = {
 const programs: [string, string][] = [
   ["Arabic Language", "اللغة العربية"],
   ["Islamic Studies", "الدراسات الإسلامية"],
-  ["Qur’an & Tajweed", "القرآن والتجويد"],
+  ["Qur’an Reading", "قراءة القرآن"],
+  ["Tajweed", "التجويد"],
 ];
 function zones() {
   let all: string[] = [];

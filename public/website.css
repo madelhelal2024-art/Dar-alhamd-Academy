@@ -1387,7 +1387,7 @@ a.surah-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(3
 
 /* Hidden parts stay hidden whatever their layout. */
 [hidden] { display: none !important; }
-.plan .plan-assess { display: block; margin-top: 10px; text-align: center; font-size: .88rem; color: var(--copper); }
+.plan .plan-assess { display: block; padding: 4px 0; margin-top: 10px; text-align: center; font-size: .88rem; color: var(--copper); }
 .plan button.btn { width: 100%; cursor: pointer; border: 0; font: inherit; }
 /* Payment method choice at checkout. */
 .pay-methods { display: grid; gap: 8px; border: 0; padding: 0; margin: 6px 0; }
@@ -1797,3 +1797,10 @@ footer h2 { color: #d9bd8d; font-size: 1rem; letter-spacing: normal; }
 
 /* The logo keeps its colours: on dark ground it sits on an ivory plate. */
 .footer-brand img { width: auto !important; height: 124px !important; max-height: none !important; max-width: none !important; background: #f8f4ec; border-radius: 20px; padding: 14px 18px; }
+.policy { max-width: 820px; }
+.policy h3 { margin: 1.6em 0 .4em; }
+.policy ul, .card > ul { padding-inline-start: 1.3em; }
+.section details { border: 1px solid var(--line, #dfe5e1); border-radius: 14px; margin-bottom: 12px; }
+.section summary { padding: 14px 18px; font-weight: 700; cursor: pointer; }
+.section details > p { padding: 0 18px 16px; margin: 0; }
+.ala-hero > .wrap:not(.ala-hero-grid) { padding-block: 36px; }

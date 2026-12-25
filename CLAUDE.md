@@ -7,7 +7,7 @@
 - Work in small steps: plan, build, review, commit. Commit messages follow Conventional Commits.
 - Check every input on the server; keep the limits on sign-in and forms.
 - Never commit secrets. Never deploy to production without the owner's explicit approval.
-- The platform ships empty: no courses, exams, prices, contact details or sample people in the code.
+- The platform ships empty: no courses, exams or sample people in the code. The academy's own contact details and plan prices live only in `lib/academy.ts`; its FAQ and policies in `lib/v18.json`.
 - The academy does not offer Qur'anic Arabic (عربية القرآن); do not add it as a programme.
 - Qur'an text is verbatim from the verified source files. Never depict prophets.
 - Brand: green `#23493a`, gold `#d4a047`, ivory `#f8f4ec`, Cairo. The logo is never recoloured; on dark ground it sits on an ivory plate.

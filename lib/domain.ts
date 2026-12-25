@@ -8,6 +8,7 @@ export type User = {
   hash?: string;
   epoch: number;
 };
+import { ACADEMY } from "./academy.ts";
 import {
   examModes,
   gradeAnswers,
@@ -255,8 +256,9 @@ export type State = { version: number; users: User[]; rows: Row[] };
 export const currencies = ["USD", "EUR", "GBP", "SAR", "AED", "EGP"];
 export const programs = [
   "Arabic Language",
+  "Qur’an Reading",
+  "Tajweed",
   "Islamic Studies",
-  "Qur’an & Tajweed",
 ];
 // Rich text is cleaned by a server-side cleaner (lib/richtext.ts) installed
 // by the server. Without one, only plain text is kept, never raw HTML.
@@ -4258,8 +4260,27 @@ export type SiteSettings = {
   arMaintenanceText: string;
   css: string;
 };
-export function siteSettings(s: State): SiteSettings | undefined {
-  return s.rows.find((r) => r.kind === "sitesettings" && r.status === "Published")?.settings;
+// The academy's published contact details, until Site settings are saved.
+export const DEFAULT_SETTINGS: SiteSettings = {
+  whatsapp: ACADEMY.whatsapp,
+  phone: ACADEMY.phone,
+  email: ACADEMY.email,
+  address: ACADEMY.address,
+  arAddress: ACADEMY.arAddress,
+  social: { facebook: ACADEMY.facebook },
+  google: "",
+  bing: "",
+  shareImage: "",
+  sticky: true,
+  footer: "standard",
+  mode: "device",
+  maintenance: false,
+  maintenanceText: "",
+  arMaintenanceText: "",
+  css: "",
+};
+export function siteSettings(s: State): SiteSettings {
+  return s.rows.find((r) => r.kind === "sitesettings" && r.status === "Published")?.settings || DEFAULT_SETTINGS;
 }
 
 export const SECRET_KEYS = ["RESEND_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "XPAY_SECRET_KEY", "XPAY_WEBHOOK_SECRET", "PAYPAL_CLIENT_SECRET", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"];

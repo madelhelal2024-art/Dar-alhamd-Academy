@@ -1014,7 +1014,7 @@ export default function Builder({ rows, update, posts }: Props) {
                   {b.type === "pricing-3" &&
                     p.rates.map((x, i) => (
                       <label key={i}>
-                        {["Starter", "Standard", "Premium"][i]}{" "}
+                        {tx(["Private Classes", "Small Group", "Value Group"][i])}{" "}
                         {tx("· USD / hour")}
                         <input
                           type="number"

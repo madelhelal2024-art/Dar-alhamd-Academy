@@ -138,9 +138,9 @@
   if (box) {
     const rates = document.body.dataset.rates.split(",").map(Number),
       plans = [
-        [t("Starter", "البداية"), 5, 8],
-        [t("Standard", "الأساسية"), 9, 13],
-        [t("Premium", "المكثّفة"), 14, 40],
+        [t("Private Classes", "الخطة الفردية"), 5, 40, t("One student with the teacher", "طالب واحد مع المعلم")],
+        [t("Small Group", "المجموعة الصغيرة"), 5, 40, t("Four students only", "أربعة طلاب فقط")],
+        [t("Value Group", "المجموعة الاقتصادية"), 5, 40, t("Six students only", "ستة طلاب فقط")],
       ];
     function update() {
       compare.innerHTML = plans
@@ -168,22 +168,16 @@
     }
     box.innerHTML = plans
       .map(
-        ([name, min, max], i) =>
+        ([name, min, max, size], i) =>
           '<article class="card plan ' +
           (i === 1 ? "featured" : "") +
           '"><h3>' +
           name +
           '</h3><p class="muted">' +
-          min +
-          "–" +
-          max +
-          " " +
-          // Arabic counts 3–10 with a plural noun, 11 and up with a singular.
-          (max <= 10
-            ? t("hours/month", "ساعات شهريًا")
-            : t("hours/month", "ساعة شهريًا")) +
+          size +
           " · $" +
           rates[i] +
+          t(" per hour", " للساعة") +
           '</p><div class="price"><span></span> <small>' +
           t("/month", "شهريًا") +
           '</small></div><label class="hour-label">' +

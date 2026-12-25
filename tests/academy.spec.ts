@@ -49,7 +49,7 @@ const sign = async (page: Page, role: string) => {
 };
 // Publishes the pricing page with plan rates, as an administrator does.
 const publishPricing = async (page: Page) => {
-  if ((await page.request.get("/pricing")).ok()) return;
+  if ((await (await page.request.get("/pricing")).text()).includes('data-rates="12,11,10"')) return;
   await act(page, { action: "publication", base: "", page: { ...initialPage("pricing"), rates: [12, 11, 10] } });
 };
 // Opens a dashboard page from the sidebar, as a person does.
@@ -76,7 +76,7 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
   await expect(page.locator("#logo")).toBeVisible();
   await page.screenshot({ path: "test-results/website.png" });
   // No built-in prices.
-  expect((await page.request.get("/pricing")).status()).toBe(404);
+  expect(await (await page.request.get("/pricing")).text()).toContain('data-rates="27,17,13"');
   await sign(page, "admin");
   await publishPricing(page);
   await page.goto("/pricing");
@@ -91,7 +91,7 @@ test("Public V18 pages, plans, 6 placement fields, Arabic and mobile menu", asyn
   // This academy does not offer Qur'anic Arabic.
   expect((await page.request.get("/ar/quranic-arabic")).status()).toBe(404);
   await page.goto("/ar/placement");
-  await expect(page.locator("select[name=program] option")).toHaveCount(3);
+  await expect(page.locator("select[name=program] option")).toHaveCount(4);
   await page.goto("/placement");
   let f = page.locator("#placement-form");
   await f.locator("[name=name]").fill("Test applicant");
@@ -112,7 +112,7 @@ test("Live class booking: the page in both languages, the request and the admini
   await page.screenshot({ path: "test-results/booking-ar.png", fullPage: true });
   await page.goto("/book-class?program=tajweed");
   const f = page.locator("#booking-form");
-  await expect(f.locator("[name=program]")).toHaveValue("Qur’an & Tajweed");
+  await expect(f.locator("[name=program]")).toHaveValue("Qur’an Reading");
   await f.locator("[name=name]").fill("Live booking");
   await f.locator("[name=email]").fill("booking@example.test");
   await f.locator("[name=learner]").selectOption("Adult");
@@ -722,7 +722,7 @@ test("Quiz creation, secret key isolation, automatic grading and profile history
     kind: "course",
     teacher: teacherId,
     title: "Grammar practice",
-    program: "Qur’an & Tajweed",
+    program: "Qur’an Reading",
   });
   const course = created.rows.find(
     (r: any) => r.kind === "course" && r.title === "Grammar practice",
@@ -3526,11 +3526,11 @@ test("Google sign-in: unavailable without setup, cancellations return to the log
 });
 
 test("Website help button: WhatsApp or the assistant", async ({ page }) => {
-  // Without a number in Site settings, no WhatsApp is offered.
+  // The academy's own number is offered until Site settings change it.
   await page.goto("/contact");
   await page.locator("#help-fab").click();
   await expect(page.locator("#help-dial")).toBeVisible();
-  await expect(page.locator("#help-dial .help-wa")).toHaveCount(0);
+  await expect(page.locator("#help-dial .help-wa")).toHaveAttribute("href", /wa\.me\/447950425560/);
   await sign(page, "admin");
   await publishPricing(page);
   await act(page, { action: "saveSiteSettings", settings: { whatsapp: "201000000001", phone: "", email: "", address: "", arAddress: "", social: {}, google: "", bing: "", shareImage: "", sticky: true, footer: "standard", mode: "device", maintenance: false, maintenanceText: "", arMaintenanceText: "", css: "" } });
@@ -4860,7 +4860,7 @@ test("Announcements to the academy and to a course, and the community feed", asy
   // The community: the learner posts, the teacher likes and comments.
   await openFromMenu(st, "Communication", "Community feed");
   // Choose a community first; the post carries its level.
-  await st.locator(".feed-space").filter({ hasText: "Qur’an & Tajweed" }).click();
+  await st.locator(".feed-space").filter({ hasText: "Qur’an Reading" }).click();
   await st.getByRole("textbox", { name: "Write a post" }).fill("My first recitation went well!");
   await st.getByRole("combobox", { name: "Your level" }).fill("Level 2");
   await st.getByRole("button", { name: "Post", exact: true }).click();
@@ -4869,7 +4869,7 @@ test("Announcements to the academy and to a course, and the community feed", asy
   const feed = await (await t.request.get("/api/academy")).json();
   const row = feed.rows.find((r: any) => r.kind === "feedpost" && r.title === "My first recitation went well!");
   expect(row).toBeTruthy();
-  expect(row.program).toBe("Qur’an & Tajweed");
+  expect(row.program).toBe("Qur’an Reading");
   expect(row.level).toBe("Level 2");
   await act(t, { action: "feedPost", body: "x", program: "Cooking" }, 400);
   await act(t, { action: "feedLike", id: row.id });

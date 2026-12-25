@@ -361,7 +361,7 @@ test("Course builder keeps lesson types, live times and hidden units", () => {
       action: "buildCourse",
       title: "Built",
       teacher: w.teacher.id,
-      program: "Qur’an & Tajweed",
+      program: "Qur’an Reading",
       mode: "Hybrid",
       status: "Published",
       units,
@@ -764,7 +764,7 @@ test("Website assistant: stored answers come first and match the question", asyn
   assert.match(ask("عايز احجز اختبار تحديد المستوى"), /\/placement/);
   assert.match(ask("هل عندكم دروس للأطفال؟"), /الأطفال/);
   assert.match(ask("رقم الواتساب"), /201000000000/);
-  assert.match(ask("ايه البرامج اللي بتقدموها"), /ثلاثة برامج/);
+  assert.match(ask("ايه البرامج اللي بتقدموها"), /أربعة برامج/);
   assert.match(ask("What courses do you have?", "en"), /Tajweed Level 1: free/);
   assert.match(ask("عندكم كتب؟"), /Juz' Amma reader: 10 USD/);
   assert.match(ask("Do you give certificates?", "en"), /end of each level/);

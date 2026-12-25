@@ -3,7 +3,7 @@
 The learning platform of Dar Alhamd Academy (أكاديمية دار الحمد), in Arabic and English, with four
 dashboards: administration, teacher, student and parent.
 
-It ships **empty**: no courses, exams, question banks, books, prices, accounts or contact details.
+It ships **empty**: no courses, exams, question banks, books or accounts. The academy's public details (contact, plan prices, FAQ, policies) come from daralhamdacademy.com and live in `lib/academy.ts` and `lib/v18.json`.
 Everything is added from the administrator's dashboard. Setup guide in Arabic:
 [docs/setup-ar.md](docs/setup-ar.md).
 

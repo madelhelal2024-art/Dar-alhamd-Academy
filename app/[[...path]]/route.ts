@@ -23,7 +23,7 @@ import { secret } from "../../lib/secrets";
 import { load, identify, stopwatch } from "../../lib/server";
 import { xpayReady } from "../../lib/xpay";
 import { seoHead, sizeImages, siteOrigin } from "../../lib/seo";
-import { fillDynamic, postList, postCard, postCategory } from "../../lib/dynamic";
+import { contactLinks, fillDynamic, postList, postCard, postCategory } from "../../lib/dynamic";
 import { paypalReady } from "../../lib/paypal";
 import { stripeReady } from "../../lib/stripe";
 import { type State, type User, children, entitled, siteSettings, SOCIAL_NETWORKS } from "../../lib/domain";
@@ -562,6 +562,8 @@ export async function GET(
       .replace("</header>", () => "</header>" + (reading ? "" : announcementBar(state, lang)))
       // Canonical, hreflang, sharing cards, icons and the JSON-LD graph.
       .replace("</head>", (_m: string, _at: number, whole: string) => seo(page!, whole) + brandStyle(state, lang) + settingsStyle(settings) + analyticsTags({ ga: secret("GA_ID"), pixel: secret("PIXEL_ID"), adsense: secret("ADSENSE_ID") }, nonce) + "</head>")
+      // The contact page's own details, from Site settings.
+      .replace('<div class="v7-contact-links">', (m: string) => m + contactLinks(settings, lang))
       // The footer's social links and the help button's WhatsApp number.
       .replace('<div class="copyright">', () => socialRow(settings, lang) + '<div class="copyright">')
       .replace(/<body\b/, () => '<body data-wa="' + (settings?.whatsapp || "") + '"')

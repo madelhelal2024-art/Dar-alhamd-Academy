@@ -1,6 +1,7 @@
 // The digital bookstore: prices, coupons, orders and fulfilment. Fulfilment
 // is one function, used by the payment webhook, by free orders and by an
 // administrator approving an order by hand, and it is safe to run twice.
+import { PLANS, RATES } from "./academy.ts";
 import {
   check,
   str,
@@ -218,18 +219,13 @@ export function quote(
     missing,
   };
 }
-// Monthly live-class plans: an hourly rate (set on the pricing page) times
-// the hours chosen. Same ranges as the pricing page (public/website.js).
-export const PLANS = [
-  { en: "Starter", ar: "البداية", min: 5, max: 8 },
-  { en: "Standard", ar: "الأساسية", min: 9, max: 13 },
-  { en: "Premium", ar: "المكثّفة", min: 14, max: 40 },
-];
+// Monthly live-class plans (lib/academy.ts): an hourly rate, set on the
+// pricing page, times the hours chosen. Same as public/website.js.
 export function planRates(s: State): number[] {
   const page = s.rows.find((r) => r.kind === "publication" && r.slug === "pricing")?.page as
     | { rates?: number[] }
     | undefined;
-  return Array.isArray(page?.rates) && page!.rates!.length === 3 ? page!.rates! : [0, 0, 0];
+  return Array.isArray(page?.rates) && page!.rates!.length === 3 ? page!.rates! : RATES;
 }
 // A cart line for "plan-<plan>-<hours>", or undefined when it is not one.
 export function planLine(s: State, id: string): Row | undefined {

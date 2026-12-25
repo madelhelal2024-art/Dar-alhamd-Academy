@@ -38,9 +38,9 @@ const words = (t: string) =>
     .filter((w) => w.length > 1);
 
 const plans = [
-  ["Starter", "البداية", 5, 8],
-  ["Standard", "الأساسية", 9, 13],
-  ["Premium", "المكثّفة", 14, 40],
+  ["Private Classes", "الخطة الفردية", 5, 40],
+  ["Small Group (four students)", "المجموعة الصغيرة (أربعة طلاب)", 5, 40],
+  ["Value Group (six students)", "المجموعة الاقتصادية (ستة طلاب)", 5, 40],
 ] as const;
 
 function entries(s: State, rates: number[]): Entry[] {
@@ -83,7 +83,7 @@ function entries(s: State, rates: number[]): Entry[] {
               `- ${n}: من ${a} إلى ${b} ساعة شهريًا، ${rates[i]} دولار للساعة`,
           )
           .join("\n") +
-        `\nمثال: ${plans[0][2]} ساعات في خطة البداية = ${plans[0][2] * rates[0]} دولار شهريًا. التفاصيل والمقارنة في صفحة /pricing.`,
+        `\nمثال: ${plans[0][2]} ساعات في الخطة الفردية = ${plans[0][2] * rates[0]} دولار شهريًا. التفاصيل والمقارنة في صفحة /pricing.`,
       en:
         "Monthly plans, priced by the hour:\n" +
         plans
@@ -92,7 +92,7 @@ function entries(s: State, rates: number[]): Entry[] {
               `- ${n}: ${a} to ${b} hours a month, $${rates[i]} per hour`,
           )
           .join("\n") +
-        `\nFor example, ${plans[0][2]} hours on the Starter plan = $${plans[0][2] * rates[0]} a month. Details and a comparison are on /pricing.`,
+        `\nFor example, ${plans[0][2]} hours of private classes = $${plans[0][2] * rates[0]} a month. Details and a comparison are on /pricing.`,
     },
     {
       keys: [
@@ -110,8 +110,8 @@ function entries(s: State, rates: number[]): Entry[] {
         "teach",
         "subjects",
       ],
-      ar: "نقدم ثلاثة برامج: اللغة العربية لغير الناطقين بها، والدراسات الإسلامية، والقرآن والتجويد. الدورات المتاحة في /library/courses.",
-      en: "We offer three programmes: Arabic for non-native speakers, Islamic Studies, and Qur'an & Tajweed. Available courses are on /library/courses.",
+      ar: "نقدم أربعة برامج رئيسية: اللغة العربية، وقراءة القرآن، والتجويد، والدراسات الإسلامية. الدورات المتاحة في /library/courses.",
+      en: "We offer four main programmes: Arabic Language, Qur'an Reading, Tajweed, and Islamic Studies. Available courses are on /library/courses.",
     },
     {
       keys: [

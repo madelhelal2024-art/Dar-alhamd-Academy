@@ -20,7 +20,7 @@ test("no other academy's name, addresses, numbers or keys are in the code", () =
   }
 });
 test("the programmes, and no marketing pages for others", () => {
-  assert.deepEqual([...programs], ["Arabic Language", "Islamic Studies", "Qur’an & Tajweed"]);
+  assert.deepEqual([...programs], ["Arabic Language", "Qur’an Reading", "Tajweed", "Islamic Studies"]);
   const { pages } = JSON.parse(readFileSync("lib/v18.json", "utf8"));
   assert.deepEqual(Object.keys(pages).sort(), ["blog", "book-class", "bookstore", "contact", "courses", "faq", "home", "layout", "placement", "policies", "pricing", "signup"]);
 });

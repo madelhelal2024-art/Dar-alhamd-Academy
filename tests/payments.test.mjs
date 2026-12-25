@@ -12,14 +12,14 @@ function world() {
     enabled: true,
     epoch: 1,
   }));
-  // The academy publishes its own plan rates; none are built in.
+  // Rates saved on the pricing page win over the academy's published ones.
   return { s: { version: 0, users, rows: [{ id: "pricing", kind: "publication", slug: "pricing", page: { rates: [12, 11, 10] } }] }, admin: users[0], learner: users[1] };
 }
 
 test("a live-class plan is priced by its hours and opens a subscription once paid", () => {
   const { s, learner } = world();
-  assert.deepEqual(planRates({ ...s, rows: [] }), [0, 0, 0]);
-  assert.throws(() => quote({ ...s, rows: [] }, learner, ["plan-1-10"]), /no price yet/);
+  assert.deepEqual(planRates({ ...s, rows: [] }), [27, 17, 13]);
+  assert.equal(quote({ ...s, rows: [] }, learner, ["plan-1-10"]).total, 170);
   assert.deepEqual(planRates(s), [12, 11, 10]);
   const q = quote(s, learner, ["plan-1-10"]);
   assert.equal(q.total, 110);
@@ -32,7 +32,7 @@ test("a live-class plan is priced by its hours and opens a subscription once pai
   assert.ok(sub, "subscription created");
   assert.equal(sub.hours, 10);
   // Hours outside the plan's range are refused.
-  assert.throws(() => quote(s, learner, ["plan-0-20"]));
+  assert.throws(() => quote(s, learner, ["plan-0-41"]));
 });
 
 test("an item that is gone is left out of the quote, not the whole cart", () => {

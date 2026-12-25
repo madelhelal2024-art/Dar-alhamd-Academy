@@ -18,7 +18,7 @@ const money = (n: number, c = "USD") =>
   n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " " + c;
 const day = (iso?: string) =>
   iso ? new Date(iso).toLocaleDateString(activeLocale(), { day: "numeric", month: "short", year: "numeric" }) : "—";
-const PLANS = ["Starter plan", "Standard plan", "Premium plan", "Custom plan"];
+const PLANS = ["Private Classes", "Small Group", "Value Group", "Custom plan"];
 const LEVELS = ["Foundation (Level 0)", "Level 1", "Level 2", "Level 3", "Level 4", "Level 5", "Level 6", "Level 7", "Level 8"];
 
 // The receipt, drawn as HTML so Arabic names and titles read correctly.

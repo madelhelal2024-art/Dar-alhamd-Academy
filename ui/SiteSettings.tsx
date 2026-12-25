@@ -6,26 +6,9 @@ import { useEffect, useState } from "react";
 import { Settings, Share2, Search, PanelsTopLeft, Wrench, Code, Save, X, ImagePlus, Palette, Plug } from "lucide-react";
 import { tx } from "./i18n";
 import { api } from "./api";
-import { SOCIAL_NETWORKS, type Row, type SiteSettings as Settings_ } from "../lib/domain";
+import { DEFAULT_SETTINGS, SOCIAL_NETWORKS, type Row, type SiteSettings as Settings_ } from "../lib/domain";
 
-const empty: Settings_ = {
-  whatsapp: "",
-  phone: "",
-  email: "",
-  address: "",
-  arAddress: "",
-  social: {},
-  google: "",
-  bing: "",
-  shareImage: "",
-  sticky: true,
-  footer: "standard",
-  mode: "device",
-  maintenance: false,
-  maintenanceText: "",
-  arMaintenanceText: "",
-  css: "",
-};
+const empty: Settings_ = DEFAULT_SETTINGS;
 const tabs = [
   ["general", "General", Settings],
   ["social", "Social media", Share2],

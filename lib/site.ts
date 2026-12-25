@@ -1,3 +1,4 @@
+import { RATES } from "./academy.ts";
 import model from "./v18.json";
 import dictionary from "./ar.json";
 import { formatArticle } from "./rich.ts";
@@ -293,7 +294,7 @@ const descriptions: Record<string, [string, string]> = {
   "bookstore": ["The Dar Alhamd Academy library: browse PDF and interactive books by age, level and series, and read them inside the platform with your account.", "مكتبة أكاديمية دار الحمد: تصفّح كتب PDF والكتب التفاعلية حسب الفئة العمرية والمستوى والسلسلة، واقرأها داخل المنصة من حسابك على أي جهاز."],
   "courses": ["Self-paced recorded courses from Dar Alhamd Academy: create a free account, join a course and study its lessons at the pace that suits you.", "دورات مسجّلة من أكاديمية دار الحمد: أنشئ حسابًا مجانيًا، وانضم إلى الدورة التي تناسب مستواك، وادرس دروسها بالسرعة وفي الوقت اللذين يناسبانك."],
   "signup": ["Create your free Dar Alhamd Academy account: one account for your courses, live classes, books and progress, on your phone or computer.", "أنشئ حسابك المجاني في أكاديمية دار الحمد: حساب واحد لدوراتك وحصصك المباشرة وكتبك ومتابعة تقدّمك، تستخدمه من الهاتف أو الحاسوب متى شئت."],
-  "policies": ["Dar Alhamd Academy policies and terms: privacy and child safeguarding, payment, cancellation and refund. Draft texts awaiting academy approval.", "سياسات أكاديمية دار الحمد وشروطها: الخصوصية وحماية الأطفال، والدفع والإلغاء والاسترداد. النصوص الحالية مسودة في انتظار اعتماد إدارة الأكاديمية."],
+  "policies": ["Dar Alhamd Academy policies and terms: enrolment of children, attendance, privacy, payment, cancellation and refund. Read them before enrolling.", "سياسات أكاديمية دار الحمد وشروطها: تسجيل الأطفال، والحضور، والخصوصية، والدفع والإلغاء والاسترداد. اقرأها بعناية قبل التسجيل في أي برنامج تعليمي."],
   "pricing": ["Compare Dar Alhamd Academy's monthly plans for live classes: choose the number of hours you need and see the total cost before you subscribe.", "قارن باقات الحصص المباشرة الشهرية في أكاديمية دار الحمد: اختر عدد الساعات الذي يناسبك، واطّلع على إجمالي التكلفة بوضوح قبل أن تشترك."],
 };
 // Search titles of the built-in pages (English, Arabic): the subject first,
@@ -346,7 +347,7 @@ export function initialPage(slug: string, post = false): Page {
     sitemap: true,
     blocks: (spec?.layers || ["text"]).map((k, i) => block(k, "part" + i)),
     menu: initialMenu.map(([en, ar, href]) => ({ en, ar, href })),
-    rates: [0, 0, 0],
+    rates: slug === "pricing" ? [...RATES] : [0, 0, 0],
   };
 }
 // A published page that readers may see: a scheduled article only from its
@@ -358,9 +359,8 @@ export function published(s: State, slug: string): Page | undefined {
   const pub = s.rows.find((r) => r.kind === "publication" && r.slug === slug)?.page;
   return (
     (live(pub) ? pub : undefined) ||
-    // Not open until the administration publishes them: the pricing page has
-    // no built-in rates, and the academy's public home page lives elsewhere.
-    (!["pricing", "home"].includes(slug) && Object.hasOwn(builtins, slug) ? initialPage(slug) : undefined)
+    // The academy's public home page lives elsewhere: none is built in.
+    (slug !== "home" && Object.hasOwn(builtins, slug) ? initialPage(slug) : undefined)
   );
 }
 export function slugify(val: unknown) {

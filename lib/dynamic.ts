@@ -3,7 +3,7 @@
 // links from Site settings. A part is saved as a marker; the marker becomes
 // cards here, so pages never hold a stale copy.
 import { live, pageLangs, socialRow, type Page } from "./site.ts";
-import { siteSettings, type State, type User } from "./domain.ts";
+import { siteSettings, type SiteSettings, type State, type User } from "./domain.ts";
 import { courseCatalogue } from "./courses.ts";
 import { catalogue } from "./storefront.ts";
 
@@ -78,5 +78,19 @@ export function fillDynamic(html: string, state: State, lang: Lang, user?: User)
         ? '<div class="store-grid lx-cards">' + cards + "</div>"
         : empty(kind === "courses" ? (ar ? "لا توجد دورات منشورة بعد." : "No published courses yet.") : ar ? "لا توجد كتب بعد." : "No books yet.");
     },
+  );
+}
+
+// Phone, email, WhatsApp and address for the contact page: only those set.
+export function contactLinks(st: SiteSettings, lang: Lang) {
+  const ar = lang === "ar";
+  const ltr = (v: string) => '<bdi dir="ltr">' + esc(v) + "</bdi>";
+  const row = (href: string, label: string, v: string) => '<a href="' + esc(href) + '">' + label + ": " + ltr(v) + "</a>";
+  const place = ar ? st.arAddress || st.address : st.address;
+  return (
+    (st.phone ? row("tel:" + st.phone.replace(/[^+\d]/g, ""), ar ? "الهاتف" : "Phone", st.phone) : "") +
+    (st.whatsapp ? row("https://wa.me/" + st.whatsapp, ar ? "واتساب" : "WhatsApp", "+" + st.whatsapp) : "") +
+    (st.email ? row("mailto:" + st.email, ar ? "البريد" : "Email", st.email) : "") +
+    (place ? "<p>" + esc(place) + "</p>" : "")
   );
 }
