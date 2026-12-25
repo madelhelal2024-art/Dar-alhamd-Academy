@@ -1138,7 +1138,10 @@ test("Admin course wizard: units and lessons in pop-ups, quiz from the bank, pub
   await drawer.getByRole("button", { name: "Save lesson" }).click();
   await expect(drawer).toHaveCount(0);
   await expect(form.locator(".lesson-list li")).toHaveCount(1);
+  // The save reaches the server before the page is loaded again.
+  const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().endsWith("/api/academy"));
   await form.getByRole("button", { name: "Save as draft" }).click();
+  expect((await saved).status()).toBe(200);
   await expect(form.locator(".lesson-list li")).toHaveCount(1);
   await page.reload();
   const card = page
